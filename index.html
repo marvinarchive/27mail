@@ -9,14 +9,13 @@
   <meta property="og:description" content="Private email hosting for your own domain. Launching soon.">
   <meta property="og:url" content="https://27mail.cc/">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#000000">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Henny+Penny&amp;text=27mail&amp;display=swap">
   <link rel="stylesheet" href="styles.css">
-  <script>try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <script>var t = "dark"; try { if (localStorage.getItem("theme") === "light") t = "light"; } catch (e) {} document.documentElement.dataset.theme = t;</script>
 </head>
 <body>
   <header>
@@ -25,7 +24,7 @@
       <img class="mark" src="mark.png" alt="" width="256" height="256">
       <span class="wordmark">27mail</span>
     </a>
-    <button class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Dark mode" title="Light / dark">
+    <button class="theme-switch" type="button" role="switch" aria-checked="true" aria-label="Dark mode" title="Light / dark">
       <span class="knob" aria-hidden="true"></span>
       <span class="opt opt-light" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></svg></span>
       <span class="opt opt-dark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 1 1 10.3 3.6a6.6 6.6 0 0 0 10.2 10.6Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
@@ -61,7 +60,7 @@
       var btn = document.querySelector(".theme-switch");
       var reduce = matchMedia("(prefers-reduced-motion: reduce)");
       function current() {
-        return root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        return root.dataset.theme === "light" ? "light" : "dark";
       }
       function sync() { btn.setAttribute("aria-checked", current() === "dark" ? "true" : "false"); }
       sync();

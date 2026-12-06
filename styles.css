@@ -1,31 +1,21 @@
+/* Dark is the default; light only when chosen with the switch */
 :root {
-  --bg: #ffffff;
-  --fg: #000000;
-  --muted: #777777;
-  --line: #e5e5e5;
-  --mark-filter: none;
-  --pad: 24px;
-  color-scheme: light;
-}
-
-/* Dark: chosen with the switch, or the system setting when nothing is chosen */
-:root[data-theme="dark"] {
   --bg: #000000;
   --fg: #ffffff;
   --muted: #888888;
   --line: #222222;
   --mark-filter: invert(1);
+  --pad: 24px;
   color-scheme: dark;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #000000;
-    --fg: #ffffff;
-    --muted: #888888;
-    --line: #222222;
-    --mark-filter: invert(1);
-    color-scheme: dark;
-  }
+
+:root[data-theme="light"] {
+  --bg: #ffffff;
+  --fg: #000000;
+  --muted: #777777;
+  --line: #e5e5e5;
+  --mark-filter: none;
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
@@ -63,9 +53,9 @@ header .theme-switch { grid-column: 3; justify-self: end; }
   position: relative;
   display: inline-grid;
   grid-template-columns: 1fr 1fr;
-  width: 64px;
-  height: 32px;
-  padding: 3px;
+  width: 96px;
+  height: 48px;
+  padding: 4px;
   border: 1px solid var(--fg);
   border-radius: 999px;
   background: var(--bg);
@@ -74,17 +64,17 @@ header .theme-switch { grid-column: 3; justify-self: end; }
 }
 .theme-switch .knob {
   position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 28px;
-  height: 24px;
+  top: 4px;
+  left: 4px;
+  width: 43px;
+  height: 38px;
   border-radius: 999px;
   background: var(--fg);
   transition: transform .45s cubic-bezier(0.65, 0, 0.35, 1);
 }
-.theme-switch[aria-checked="true"] .knob { transform: translateX(28px); }
+.theme-switch[aria-checked="true"] .knob { transform: translateX(43px); }
 .theme-switch .opt { position: relative; display: grid; place-items: center; transition: color .45s ease; }
-.theme-switch .opt svg { width: 15px; height: 15px; display: block; overflow: visible; }
+.theme-switch .opt svg { width: 22px; height: 22px; display: block; overflow: visible; }
 .theme-switch[aria-checked="false"] .opt-light,
 .theme-switch[aria-checked="true"] .opt-dark { color: var(--bg); }
 .theme-switch:hover .knob { opacity: .85; }
@@ -139,6 +129,14 @@ summary::-webkit-details-marker { display: none; }
 summary::after { content: "+"; color: var(--muted); margin-left: 12px; }
 details[open] summary::after { content: "−"; }
 details p { margin: 8px 0 0; color: var(--muted); }
+
+/* Phones: keep the switch compact so it never touches the centred logo */
+@media (max-width: 480px) {
+  .theme-switch { width: 64px; height: 32px; padding: 3px; }
+  .theme-switch .knob { top: 3px; left: 3px; width: 28px; height: 24px; }
+  .theme-switch[aria-checked="true"] .knob { transform: translateX(28px); }
+  .theme-switch .opt svg { width: 15px; height: 15px; }
+}
 
 @media (max-width: 380px) {
   .wordmark { font-size: 24px; }
