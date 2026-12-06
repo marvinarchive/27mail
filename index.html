@@ -16,13 +16,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Henny+Penny&amp;text=27mail&amp;display=swap">
   <link rel="stylesheet" href="styles.css">
+  <script>try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
 </head>
 <body>
   <header>
     <a href="/" class="logo" aria-label="27mail home">
-      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><defs><mask id="stamp"><rect width="64" height="64" fill="#fff"/><g fill="#000"><circle cx="6.40" cy="0.00" r="3.4"/><circle cx="6.40" cy="64.00" r="3.4"/><circle cx="0.00" cy="6.40" r="3.4"/><circle cx="64.00" cy="6.40" r="3.4"/><circle cx="19.20" cy="0.00" r="3.4"/><circle cx="19.20" cy="64.00" r="3.4"/><circle cx="0.00" cy="19.20" r="3.4"/><circle cx="64.00" cy="19.20" r="3.4"/><circle cx="32.00" cy="0.00" r="3.4"/><circle cx="32.00" cy="64.00" r="3.4"/><circle cx="0.00" cy="32.00" r="3.4"/><circle cx="64.00" cy="32.00" r="3.4"/><circle cx="44.80" cy="0.00" r="3.4"/><circle cx="44.80" cy="64.00" r="3.4"/><circle cx="0.00" cy="44.80" r="3.4"/><circle cx="64.00" cy="44.80" r="3.4"/><circle cx="57.60" cy="0.00" r="3.4"/><circle cx="57.60" cy="64.00" r="3.4"/><circle cx="0.00" cy="57.60" r="3.4"/><circle cx="64.00" cy="57.60" r="3.4"/></g></mask></defs><rect width="64" height="64" class="stamp" mask="url(#stamp)"/></svg>
+      <img class="mark" src="mark.png" alt="" width="256" height="256">
       <span class="wordmark">27mail</span>
     </a>
+    <button class="theme-toggle" type="button" aria-label="Switch light or dark mode" title="Light / dark">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg>
+    </button>
   </header>
 
   <main>
@@ -47,5 +51,15 @@
       </details>
     </div>
   </main>
+
+  <script>
+    document.querySelector(".theme-toggle").addEventListener("click", function () {
+      var root = document.documentElement;
+      var current = root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      var next = current === "dark" ? "light" : "dark";
+      root.dataset.theme = next;
+      try { localStorage.setItem("theme", next); } catch (e) {}
+    });
+  </script>
 </body>
 </html>
