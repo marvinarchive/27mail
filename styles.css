@@ -39,8 +39,7 @@ header { display: flex; justify-content: center; }
 /* Header */
 .logo { display: inline-flex; align-items: center; gap: 12px; color: var(--fg); text-decoration: none; }
 .mark { width: 28px; height: 28px; display: block; }
-.mark rect { fill: var(--fg); }
-.mark path { fill: var(--bg); }
+.mark .stamp { fill: var(--fg); }
 .wordmark {
   font-family: "Henny Penny", ui-monospace, monospace;
   font-size: 28px;
