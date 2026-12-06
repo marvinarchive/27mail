@@ -20,12 +20,15 @@
 </head>
 <body>
   <header>
+    <span class="spacer" aria-hidden="true"></span>
     <a href="/" class="logo" aria-label="27mail home">
       <img class="mark" src="mark.png" alt="" width="256" height="256">
       <span class="wordmark">27mail</span>
     </a>
-    <button class="theme-toggle" type="button" aria-label="Switch light or dark mode" title="Light / dark">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg>
+    <button class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Dark mode" title="Light / dark">
+      <span class="knob" aria-hidden="true"></span>
+      <span class="opt opt-light" aria-hidden="true"><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.25" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+      <span class="opt opt-dark" aria-hidden="true"><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" fill="currentColor"/></svg></span>
     </button>
   </header>
 
@@ -53,13 +56,45 @@
   </main>
 
   <script>
-    document.querySelector(".theme-toggle").addEventListener("click", function () {
+    (function () {
       var root = document.documentElement;
-      var current = root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-      var next = current === "dark" ? "light" : "dark";
-      root.dataset.theme = next;
-      try { localStorage.setItem("theme", next); } catch (e) {}
-    });
+      var btn = document.querySelector(".theme-switch");
+      var reduce = matchMedia("(prefers-reduced-motion: reduce)");
+      function current() {
+        return root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      }
+      function sync() { btn.setAttribute("aria-checked", current() === "dark" ? "true" : "false"); }
+      sync();
+      btn.addEventListener("click", function () {
+        var next = current() === "dark" ? "light" : "dark";
+        function apply() {
+          root.dataset.theme = next;
+          sync();
+          try { localStorage.setItem("theme", next); } catch (e) {}
+        }
+        if (reduce.matches) { apply(); return; }
+        if (!document.startViewTransition) {
+          // Fallback: fade every colour together
+          root.classList.add("theme-fading");
+          apply();
+          setTimeout(function () { root.classList.remove("theme-fading"); }, 500);
+          return;
+        }
+        // Reveal the new theme as a circle growing out of the switch
+        var r = btn.getBoundingClientRect();
+        var x = r.left + r.width / 2, y = r.top + r.height / 2;
+        var end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+        root.classList.add("theme-revealing");
+        var t = document.startViewTransition(apply);
+        t.ready.then(function () {
+          root.animate(
+            { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + end + "px at " + x + "px " + y + "px)"] },
+            { duration: 700, easing: "cubic-bezier(0.65, 0, 0.35, 1)", pseudoElement: "::view-transition-new(root)" }
+          );
+        });
+        t.finished.finally(function () { root.classList.remove("theme-revealing"); });
+      });
+    })();
   </script>
 </body>
 </html>
