@@ -31,7 +31,10 @@ body {
   color: var(--fg);
   font: 15px/1.7 ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
   -webkit-font-smoothing: antialiased;
+  text-align: center;
 }
+
+header { display: flex; justify-content: center; }
 
 /* Header */
 .logo { display: inline-flex; align-items: center; gap: 12px; color: var(--fg); text-decoration: none; }
@@ -59,17 +62,17 @@ h1 {
   line-height: 1.05;
   font-weight: 700;
   letter-spacing: -0.04em;
-  margin: 0;
+  margin: 0 auto;
   max-width: 14ch;
 }
 
 /* Questions */
-.faq { max-width: 720px; }
+.faq { width: 100%; max-width: 640px; margin: 0 auto; }
 details { border-top: 1px solid var(--line); padding: 16px 0; }
 details:last-child { border-bottom: 1px solid var(--line); }
-summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+summary { cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
-summary::after { content: "+"; color: var(--muted); }
+summary::after { content: "+"; color: var(--muted); margin-left: 12px; }
 details[open] summary::after { content: "−"; }
 details p { margin: 8px 0 0; color: var(--muted); }
 
