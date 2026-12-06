@@ -63,8 +63,8 @@ header .theme-switch { grid-column: 3; justify-self: end; }
   position: relative;
   display: inline-grid;
   grid-template-columns: 1fr 1fr;
-  width: 60px;
-  height: 30px;
+  width: 64px;
+  height: 32px;
   padding: 3px;
   border: 1px solid var(--fg);
   border-radius: 999px;
@@ -76,15 +76,15 @@ header .theme-switch { grid-column: 3; justify-self: end; }
   position: absolute;
   top: 3px;
   left: 3px;
-  width: 26px;
-  height: 22px;
+  width: 28px;
+  height: 24px;
   border-radius: 999px;
   background: var(--fg);
   transition: transform .45s cubic-bezier(0.65, 0, 0.35, 1);
 }
-.theme-switch[aria-checked="true"] .knob { transform: translateX(26px); }
+.theme-switch[aria-checked="true"] .knob { transform: translateX(28px); }
 .theme-switch .opt { position: relative; display: grid; place-items: center; transition: color .45s ease; }
-.theme-switch .opt svg { width: 10px; height: 10px; display: block; }
+.theme-switch .opt svg { width: 15px; height: 15px; display: block; overflow: visible; }
 .theme-switch[aria-checked="false"] .opt-light,
 .theme-switch[aria-checked="true"] .opt-dark { color: var(--bg); }
 .theme-switch:hover .knob { opacity: .85; }
