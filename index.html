@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>27mail — Private email hosting</title>
+  <meta name="description" content="27mail is private, no-nonsense email hosting for your own domain. Launching soon.">
+  <meta property="og:title" content="27mail — Private email hosting">
+  <meta property="og:description" content="Private, no-nonsense email hosting for your own domain. Launching soon.">
+  <meta property="og:url" content="https://27mail.cc/">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b0d10">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="27mail home">
+      <span class="brand-mark">27</span><span class="brand-word">mail</span>
+    </a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-small" href="#notify">Get notified</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="pill"><span class="dot"></span> Launching soon</p>
+      <h1>Email on your own domain.<br><span class="accent">Without the baggage.</span></h1>
+      <p class="lead">
+        27mail is simple, private email hosting. Bring your domain, point a few DNS records,
+        and get reliable mailboxes that work with the apps you already use.
+      </p>
+      <div class="cta-row">
+        <a class="btn" href="#notify">Get notified at launch</a>
+        <a class="btn btn-ghost" href="#features">See what's included</a>
+      </div>
+
+      <div class="terminal" aria-hidden="true">
+        <div class="terminal-bar"><span></span><span></span><span></span></div>
+        <pre><code><span class="c">; DNS for yourdomain.com</span>
+<span class="k">MX</span>    @        10 mx.27mail.cc.
+<span class="k">TXT</span>   @        "v=spf1 include:27mail.cc -all"
+<span class="k">CNAME</span> 27._domainkey  dkim.27mail.cc.
+<span class="k">TXT</span>   _dmarc   "v=DMARC1; p=quarantine"
+<span class="ok">✓ verified — you@yourdomain.com is live</span></code></pre>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <h2>Everything a mailbox should be</h2>
+      <p class="section-lead">No ads, no tracking, no feature maze. Just email that works.</p>
+      <div class="grid">
+        <article class="card">
+          <div class="icon">@</div>
+          <h3>Custom domains</h3>
+          <p>Use your own domain for every address. Add aliases and catch-alls without paying per alias.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🔒</div>
+          <h3>Private by default</h3>
+          <p>Your mail is not scanned for ads or sold to anyone. TLS in transit, encrypted storage at rest.</p>
+        </article>
+        <article class="card">
+          <div class="icon">✓</div>
+          <h3>Deliverability built in</h3>
+          <p>SPF, DKIM and DMARC set up from day one, so your messages land in inboxes, not spam folders.</p>
+        </article>
+        <article class="card">
+          <div class="icon">⇄</div>
+          <h3>Works everywhere</h3>
+          <p>Standard IMAP and SMTP. Use Thunderbird, Apple Mail, Outlook, or any client on your phone.</p>
+        </article>
+        <article class="card">
+          <div class="icon">⛨</div>
+          <h3>Spam filtering</h3>
+          <p>Server-side filtering keeps junk out, with controls you can actually understand and adjust.</p>
+        </article>
+        <article class="card">
+          <div class="icon">⌁</div>
+          <h3>No lock-in</h3>
+          <p>Your mail stays yours. Export everything at any time over IMAP and take it wherever you like.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="how" class="section">
+      <h2>Up and running in three steps</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-num">01</span>
+          <div>
+            <h3>Add your domain</h3>
+            <p>Tell us which domain you want to use for email.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">02</span>
+          <div>
+            <h3>Point your DNS</h3>
+            <p>Copy a handful of records into your registrar. We check them for you.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">03</span>
+          <div>
+            <h3>Start sending</h3>
+            <p>Create mailboxes and aliases, then sign in from any mail app.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="faq" class="section">
+      <h2>Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>When does 27mail launch?</summary>
+          <p>Soon. Leave us a note below and you'll hear from us as soon as sign-ups open.</p>
+        </details>
+        <details>
+          <summary>Do I need my own domain?</summary>
+          <p>27mail is built around custom domains. If you don't have one yet, you can register one with any registrar and connect it.</p>
+        </details>
+        <details>
+          <summary>Can I move my existing mail over?</summary>
+          <p>Yes. Because 27mail speaks standard IMAP, you can migrate existing mailboxes from most providers.</p>
+        </details>
+        <details>
+          <summary>Which mail apps are supported?</summary>
+          <p>Any app that supports IMAP and SMTP — which is nearly all of them, on desktop and mobile.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="notify" class="section notify">
+      <h2>Be first in line</h2>
+      <p class="section-lead">Want an early invite? Send us a message and we'll let you know the moment 27mail opens.</p>
+      <a class="btn" href="mailto:hello@27mail.cc?subject=Early%20access%20to%2027mail">Email hello@27mail.cc</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="brand small"><span class="brand-mark">27</span><span class="brand-word">mail</span></span>
+    <span>© <span id="year">2026</span> 27mail.cc</span>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
